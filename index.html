@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paddleboard Paradise — A Partnership</title>
+<meta name="description" content="A performance-based content & marketing partnership for Paddleboard Paradise. Paid only on the growth I create. No retainer. No downside." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14181b;
+  --bg:#fbfaf7;
+  --muted:#6a7178;
+  --line:rgba(20,24,27,0.12);
+  --accent:#1f7a8c;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);
+  font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;}
+.wrap{width:min(1080px,88%);margin:0 auto;}
+
+/* scroll progress bar */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:200;transition:width .1s linear;}
+
+.eyebrow{
+  font-family:var(--sans);text-transform:uppercase;letter-spacing:.34em;
+  font-size:11px;font-weight:600;color:var(--accent);margin:0 0 22px;
+}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.04;margin:0;letter-spacing:-.01em;}
+
+/* ---------- PARALLAX PHOTO BANDS ---------- */
+.scene{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;align-items:center;
+  background-position:center;background-size:cover;
+  background-attachment:fixed;
+  color:#f6f3ee;overflow:hidden;
+}
+.scene::after{content:"";position:absolute;inset:0;z-index:1;}
+.scene .wrap{position:relative;z-index:2;}
+
+.scene.home   {background-image:url('images/01-home.jpg');background-position:center 30%;}
+.scene.home::after  {background:linear-gradient(180deg,rgba(8,12,14,.55)0%,rgba(8,12,14,.30)40%,rgba(8,12,14,.75)100%);}
+.scene.flag   {background-image:url('images/02-flag.jpg');background-position:center 35%;}
+.scene.flag::after  {background:linear-gradient(90deg,rgba(8,16,24,.66)0%,rgba(8,16,24,.18)60%,rgba(8,16,24,0)100%);}
+.scene.desert {background-image:url('images/03-desert.jpg');}
+.scene.desert::after{background:linear-gradient(180deg,rgba(20,12,6,.30)0%,rgba(20,12,6,.55)60%,rgba(10,8,6,.85)100%);}
+
+/* hero specifics */
+.hero{align-items:flex-end;}
+.hero .wrap{padding-bottom:15vh;}
+.hero h1{font-size:clamp(48px,10vw,128px);line-height:.95;}
+.hero .sub{font-size:clamp(16px,2.2vw,22px);font-weight:300;max-width:40ch;margin:26px 0 0;color:rgba(246,243,238,.9);}
+
+/* big statement inside a scene */
+.statement{font-size:clamp(34px,6.4vw,84px);max-width:16ch;line-height:1.02;}
+.statement em{font-style:italic;color:#9fe6f3;}
+.statement.right{margin-left:auto;text-align:right;}
+.scene .kicker{font-size:clamp(15px,1.8vw,19px);max-width:42ch;margin-top:24px;color:rgba(246,243,238,.85);font-weight:300;}
+.statement.right + .kicker{margin-left:auto;text-align:right;}
+
+/* ---------- LIGHT CONTENT PANELS ---------- */
+.panel{padding:clamp(90px,16vh,180px) 0;}
+.panel.tight{padding:clamp(70px,11vh,130px) 0;}
+.big{font-size:clamp(32px,5.6vw,72px);line-height:1.04;max-width:18ch;}
+.big .accent{color:var(--accent);}
+.lead{font-size:clamp(17px,2vw,21px);color:#3a4046;max-width:54ch;margin:28px 0 0;font-weight:300;}
+
+/* terms — minimal lines */
+.terms{margin-top:8px;border-top:1px solid var(--line);}
+.term{
+  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;
+  padding:26px 0;border-bottom:1px solid var(--line);
+}
+.term dt{font-family:var(--serif);font-size:clamp(22px,3vw,32px);font-weight:600;}
+.term dd{margin:0;font-size:clamp(15px,1.6vw,18px);color:var(--muted);text-align:right;max-width:30ch;}
+.term dd b{color:var(--accent);font-weight:600;}
+
+/* get / need duo */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:10px;}
+.duo h3{font-size:clamp(24px,3vw,34px);margin-bottom:20px;}
+.duo .tag{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px;}
+.list{list-style:none;margin:0;padding:0;}
+.list li{font-size:16px;color:#3a4046;padding:14px 0 14px 26px;border-bottom:1px solid var(--line);position:relative;}
+.list li:last-child{border-bottom:0;}
+.list li::before{content:"";position:absolute;left:0;top:21px;width:9px;height:9px;border-radius:50%;background:var(--accent);}
+
+/* ask scene */
+.ask{align-items:center;text-align:center;}
+.ask .wrap{display:flex;flex-direction:column;align-items:center;}
+.ask h2{font-size:clamp(40px,8vw,100px);line-height:.98;}
+.ask .sub{font-size:clamp(16px,2vw,20px);max-width:44ch;margin:24px auto 0;color:rgba(246,243,238,.88);font-weight:300;}
+.btn{
+  display:inline-block;margin-top:42px;background:#fff;color:var(--ink);text-decoration:none;
+  font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+  padding:18px 44px;border-radius:999px;transition:transform .25s ease,background .25s ease,color .25s ease;
+}
+.btn:hover{transform:translateY(-3px);background:var(--accent);color:#fff;}
+
+/* footer */
+.footer{padding:46px 0 64px;text-align:center;}
+.footer .name{font-family:var(--serif);font-size:24px;font-weight:600;}
+.footer a{color:var(--accent);text-decoration:none;font-size:16px;display:inline-block;margin-top:8px;}
+.footer .copy{font-size:12px;color:var(--muted);margin-top:18px;letter-spacing:.02em;}
+
+/* scroll cue */
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;
+  width:24px;height:40px;border:1.5px solid rgba(255,255,255,.65);border-radius:14px;}
+.cue::before{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;border-radius:3px;background:#fff;
+  transform:translateX(-50%);animation:cue 1.8s ease-in-out infinite;}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}.reveal.d4{transition-delay:.48s}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  .cue::before{animation:none;}
+}
+/* touch screens: fixed-attachment is broken on iOS Safari (zoom/corner glitch) */
+@media (hover:none) and (pointer:coarse){
+  .scene{background-attachment:scroll;}
+}
+
+/* phones (≤640px): stack duo grid, tighten term line-breaks */
+@media (max-width:640px){
+  .duo{grid-template-columns:1fr;}
+  .term dd{max-width:18ch;}
+}
+
+/* iPad portrait (641px–1024px, portrait orientation) */
+@media (min-width:641px) and (max-width:1024px) and (orientation:portrait){
+  .wrap{width:min(1080px,90%);}
+  .duo{gap:clamp(20px,4vw,52px);}
+  .hero .wrap{padding-bottom:12vh;}
+  .hero h1{font-size:clamp(52px,9.5vw,96px);}
+  .statement{font-size:clamp(36px,6.5vw,76px);}
+  .big{font-size:clamp(30px,5.2vw,64px);}
+  .panel{padding:clamp(72px,12vh,140px) 0;}
+  .panel.tight{padding:clamp(54px,9vh,110px) 0;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- 1 — HERO : THE HOME -->
+<section class="scene home hero">
+  <div class="wrap">
+    <p class="eyebrow reveal">Paddleboard Paradise · A Partnership</p>
+    <h1 class="reveal d1">Grow the<br>bookings.</h1>
+    <p class="sub reveal d2">A five-star home travelers love — and an Airbnb channel barely tapped.</p>
+  </div>
+  <span class="cue" aria-hidden="true"></span>
+</section>
+
+<!-- 2 — STATEMENT (light) -->
+<section class="panel">
+  <div class="wrap">
+    <h2 class="big reveal">Loved by guests.<br><span class="accent">Invisible</span> on Airbnb.</h2>
+    <p class="lead reveal d1">Airbnb skews toward exactly the families and groups this home is built for. That audience is right there — and almost none of it is reaching you yet.</p>
+  </div>
+</section>
+
+<!-- 3 — PARALLAX : FLAG -->
+<section class="scene flag">
+  <div class="wrap">
+    <h2 class="statement reveal">An audience<br>built for<br><em>this home.</em></h2>
+    <p class="kicker reveal d1">Families. Road-trippers. Reunions. The travelers Airbnb sends best.</p>
+  </div>
+</section>
+
+<!-- 4 — THE DEAL (light) -->
+<section class="panel tight">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="color:var(--accent)">How I Get Paid</p>
+    <h2 class="big reveal d1">Only on the growth<br>I <span class="accent">create.</span></h2>
+    <p class="lead reveal d2">A share of Airbnb revenue above today's baseline. Reported straight from your booking system — nothing to dispute.</p>
+
+    <dl class="terms reveal d2">
+      <div class="term"><dt>My fee</dt><dd><b>15–20%</b> of Airbnb growth above baseline</dd></div>
+      <div class="term"><dt>If it doesn't grow</dt><dd>You pay <b>nothing</b></dd></div>
+      <div class="term"><dt>VRBO &amp; direct</dt><dd>Not counted — Airbnb growth only</dd></div>
+      <div class="term"><dt>My travel to film</dt><dd>On me — just comp a few nights</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 5 — PARALLAX : DESERT -->
+<section class="scene desert">
+  <div class="wrap">
+    <h2 class="statement right reveal">No retainer.<br>No risk.<br><em>No downside.</em></h2>
+    <p class="kicker reveal d1">If my work doesn't grow Airbnb, it costs you nothing but a few filming nights.</p>
+  </div>
+</section>
+
+<!-- 6 — GET / NEED (light) -->
+<section class="panel">
+  <div class="wrap">
+    <div class="duo">
+      <div class="reveal">
+        <p class="tag">What you get</p>
+        <h3>An engine, running.</h3>
+        <ul class="list">
+          <li>A launched, optimized Airbnb listing.</li>
+          <li>Focused Instagram campaigns fueled by pro video &amp; photo content.</li>
+          <li>Simple monthly reporting on what it drove.</li>
+        </ul>
+      </div>
+      <div class="reveal d1">
+        <p class="tag">What I need</p>
+        <h3>A short runway.</h3>
+        <ul class="list">
+          <li>Co-host access to the Airbnb listing.</li>
+          <li>An agreed baseline number, in writing.</li>
+          <li>A few comped nights for filming.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 — THE ASK : HOME again -->
+<section class="scene home ask">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="color:#9fe6f3">The Ask</p>
+    <h2 class="reveal d1">One home.<br>One season.</h2>
+    <p class="sub reveal d2">We set the baseline, I run the channel and Instagram campaigns for a season, and you watch the growth before we ever talk about scaling. The risk sits with me.</p>
+    <a class="btn reveal d3" href="mailto:jeremy.hulse@gmail.com?subject=Paddleboard%20Paradise%20—%20Airbnb%20Partnership">Set the baseline →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="name">Jeremy Hulse</div>
+    <a href="mailto:jeremy.hulse@gmail.com">jeremy.hulse@gmail.com</a>
+    <p class="copy" style="margin-top:8px;">(But you already know how to get ahold of me, since I'm your son.)</p>
+    <p class="copy">Performance-based content &amp; marketing partnership · Paddleboard Paradise</p>
+  </div>
+</footer>
+
+<script>
+// scroll progress
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  bar.style.width=(p*100)+'%';
+},{passive:true});
+
+// reveal on scroll
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+},{threshold:0.18, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
